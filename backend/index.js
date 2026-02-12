@@ -6,6 +6,9 @@ app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({extended:true}));
 
+const PORT = process.env.PORT || 5000;
+
+
 var email = "abcd1234@gmail.com"
 var Password = 1234
 
@@ -19,6 +22,6 @@ app.post("/login",(req,res) =>
 
 });
 
-app.listen(3000, function(){
-    console.log("Server Started.......")
-})
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});
